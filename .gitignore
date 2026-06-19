@@ -1,0 +1,7 @@
+node_modules/
+.env
+private.pem
+public.pem
+.DS_Store
+dist/
+*.log
