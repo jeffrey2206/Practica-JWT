@@ -24,6 +24,9 @@ export const authMiddleware = (req, res, next) => {
         req.user = decoded;
         next();
     } catch (error) {
+        // --- ERRORES LÓGICOS (No se reportan a Sentry como fallos operativos/crashes) ---
+        // Estos son comportamientos de seguridad esperados en la aplicación.
+        // Se retornan directamente códigos HTTP 401 o 403 con un JSON descriptivo.
         if (error.name === 'TokenExpiredError') {
             return res.status(401).json({ 
                 error: 'Token expirado', 
