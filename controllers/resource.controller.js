@@ -21,7 +21,7 @@ export class ResourceController {
             // Capturar la excepción con scope local
             Sentry.withScope((scope) => {
                 scope.setTag("service", "service-beta");
-                scope.setTag("user_id", req.user?.id || "unknown");
+                scope.setTag("user_id", req.user?.sub || "unknown");
                 scope.setExtra("user_name", req.user?.name || "unknown");
                 scope.setExtra("requested_path", req.path);
                 
